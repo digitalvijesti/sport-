@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA Svjetsko Prvenstvo 2026 – Infografik</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #033a5e;
+    --blue-primary: #055891;
+    --blue-mid: #1a78bb;
+    --blue-light: #2e9fd4;
+    --blue-pale: #d0eaf8;
+    --blue-faint: #e8f4fc;
+    --gold: #e8b84b;
+    --gold-dark: #c49a2a;
+    --white: #ffffff;
+    --text-dark: #0a1e2d;
+    --text-mid: #1e4a6e;
+    --red: #c0392b;
+    --green: #1a7a3c;
+    --group-colors: #f0f8ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: linear-gradient(160deg, var(--blue-deep) 0%, var(--blue-primary) 40%, #044e82 100%);
+    min-height: 100vh;
+    color: var(--white);
+    padding: 0 0 60px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(90deg, var(--blue-deep) 0%, var(--blue-primary) 60%, var(--blue-mid) 100%);
+    padding: 30px 40px 20px;
+    position: relative;
+    border-bottom: 4px solid var(--gold);
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 400px; height: 100%;
+    background: radial-gradient(ellipse at right, rgba(46,159,212,0.15) 0%, transparent 70%);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; }
+  .header-text {}
+  .fifa-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 5vw, 54px);
+    font-weight: 900; line-height: 1;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .header h1 span { color: var(--gold); }
+  .header-meta {
+    display: flex; gap: 24px; margin-top: 12px; flex-wrap: wrap;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--blue-pale);
+  }
+  .meta-chip span { color: var(--gold); }
+  .trophy-wrap {
+    font-size: 80px; opacity: 0.9; filter: drop-shadow(0 4px 20px rgba(232,184,75,0.4));
+    animation: floatTrophy 3s ease-in-out infinite;
+  }
+  @keyframes floatTrophy { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* TABS */
+  .tabs-bar {
+    background: var(--blue-deep);
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .tabs-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .tab-btn {
+    background: none; border: none; color: rgba(255,255,255,0.55);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 14px 22px; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* CONTENT */
+  .content { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--gold);
+    border-left: 4px solid var(--gold);
+    padding-left: 14px; margin-bottom: 20px;
+  }
+
+  /* GROUPS GRID */
+  .groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .group-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .group-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    border-color: rgba(232,184,75,0.5);
+  }
+  .group-header {
+    background: var(--blue-mid);
+    padding: 7px 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+  .group-team {
+    padding: 8px 12px;
+    display: flex; align-items: center; gap: 9px;
+    font-size: 13px; font-weight: 500; color: var(--white);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.15s;
+  }
+  .group-team:last-child { border-bottom: none; }
+  .group-team:hover { background: rgba(255,255,255,0.08); }
+  .team-flag { font-size: 18px; flex-shrink: 0; }
+  .team-name { font-size: 12.5px; line-height: 1.2; }
+
+  /* KNOCKOUT BRACKET */
+  .knockout-section { margin-bottom: 30px; }
+  .round-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue-pale); background: var(--blue-mid);
+    display: inline-block; padding: 5px 16px; border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+  }
+  .match-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 4px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .match-card:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: var(--blue-light);
+    transform: scale(1.02);
+  }
+  .match-date {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2px;
+  }
+  .match-teams {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700; color: var(--white);
+  }
+  .match-venue {
+    font-size: 11px; color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 4px;
+  }
+  .match-num {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* SPECIAL FINALS */
+  .final-card {
+    background: linear-gradient(135deg, rgba(232,184,75,0.15) 0%, rgba(5,88,145,0.5) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 20px 0 10px;
+    text-align: center;
+  }
+  .final-card .final-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .final-card .final-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px; font-weight: 900; color: var(--white);
+  }
+  .final-card .final-venue {
+    font-size: 14px; color: var(--blue-pale); margin-top: 6px;
+  }
+
+  /* VENUES */
+  .venues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .venue-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 10px; padding: 16px;
+    transition: all 0.2s;
+  }
+  .venue-card:hover {
+    background: rgba(255,255,255,0.12); border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+  .venue-flag { font-size: 26px; margin-bottom: 8px; }
+  .venue-city {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 800; color: var(--white);
+  }
+  .venue-country { font-size: 11px; color: var(--blue-pale); margin-top: 2px; }
+  .venue-games {
+    margin-top: 10px; font-size: 12px;
+    color: var(--gold); font-weight: 600;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px; margin-bottom: 30px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 10px;
+    padding: 18px 14px; text-align: center;
+    transition: all 0.2s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.12); border-color: var(--gold); }
+  .stat-number {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px; font-weight: 900; line-height: 1;
+    color: var(--gold);
+  }
+  .stat-label { font-size: 11px; color: var(--blue-pale); margin-top: 6px; letter-spacing: 0.5px; }
+
+  /* FOOTER */
+  .footer {
+    max-width: 1100px; margin: 0 auto;
+    padding: 20px 20px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap; gap: 10px;
+  }
+  .footer-left { font-size: 11px; color: rgba(255,255,255,0.35); }
+  .vijesti-logo {
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+  .vijesti-logo-box {
+    background: var(--gold);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 900; color: var(--blue-deep);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .vijesti-logo-sub {
+    font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header { padding: 20px 16px 16px; }
+    .trophy-wrap { font-size: 50px; }
+    .content { padding: 20px 12px; }
+    .tabs-inner { gap: 0; }
+    .tab-btn { padding: 12px 14px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-text">
+      <div class="fifa-badge">⚽ Zvanični Infografik</div>
+      <h1>FIFA Svjetsko<br>Prvenstvo <span>2026.</span></h1>
+      <div class="header-meta">
+        <div class="meta-chip">🇺🇸 SAD &nbsp;🇨🇦 Kanada &nbsp;🇲🇽 Meksiko</div>
+        <div class="meta-chip"><span>11. jun</span> – <span>19. jul 2026.</span></div>
+        <div class="meta-chip"><span>48</span> ekipa · <span>104</span> utakmice</div>
+      </div>
+    </div>
+    <div class="trophy-wrap">🏆</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('grupe', this)">🔵 Grupe</button>
+    <button class="tab-btn" onclick="switchTab('nokaut', this)">⚔️ Nokaut faza</button>
+    <button class="tab-btn" onclick="switchTab('gradovi', this)">📍 Gradovi</button>
+    <button class="tab-btn" onclick="switchTab('statistike', this)">📊 Statistike</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- GRUPE -->
+  <div id="grupe" class="tab-pane active">
+    <div class="section-title">Grupna faza – 12 Grupa</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:20px;">Dva prvoplasirana tima iz svake grupe + 8 najboljih trećeplasiranih prolaze u nokaut fazu.</p>
+    <div class="groups-grid">
+
+      <div class="group-card">
+        <div class="group-header">Grupa A</div>
+        <div class="group-team"><span class="team-flag">🇲🇽</span><span class="team-name">Meksiko</span></div>
+        <div class="group-team"><span class="team-flag">🇿🇦</span><span class="team-name">Južna Afrika</span></div>
+        <div class="group-team"><span class="team-flag">🇰🇷</span><span class="team-name">Južna Koreja</span></div>
+        <div class="group-team"><span class="team-flag">🇨🇿</span><span class="team-name">Češka</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa B</div>
+        <div class="group-team"><span class="team-flag">🇨🇦</span><span class="team-name">Kanada</span></div>
+        <div class="group-team"><span class="team-flag">🇧🇦</span><span class="team-name">BiH</span></div>
+        <div class="group-team"><span class="team-flag">🇶🇦</span><span class="team-name">Katar</span></div>
+        <div class="group-team"><span class="team-flag">🇨🇭</span><span class="team-name">Švajcarska</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa C</div>
+        <div class="group-team"><span class="team-flag">🇧🇷</span><span class="team-name">Brazil</span></div>
+        <div class="group-team"><span class="team-flag">🇲🇦</span><span class="team-name">Maroko</span></div>
+        <div class="group-team"><span class="team-flag">🇭🇹</span><span class="team-name">Haiti</span></div>
+        <div class="group-team"><span class="team-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span class="team-name">Škotska</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa D</div>
+        <div class="group-team"><span class="team-flag">🇺🇸</span><span class="team-name">SAD</span></div>
+        <div class="group-team"><span class="team-flag">🇵🇾</span><span class="team-name">Paragvaj</span></div>
+        <div class="group-team"><span class="team-flag">🇦🇺</span><span class="team-name">Australija</span></div>
+        <div class="group-team"><span class="team-flag">🇹🇷</span><span class="team-name">Turska</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa E</div>
+        <div class="group-team"><span class="team-flag">🇩🇪</span><span class="team-name">Njemačka</span></div>
+        <div class="group-team"><span class="team-flag">🇨🇼</span><span class="team-name">Kurakao</span></div>
+        <div class="group-team"><span class="team-flag">🇸🇰</span><span class="team-name">O. Slovačke</span></div>
+        <div class="group-team"><span class="team-flag">🇪🇨</span><span class="team-name">Ekvador</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa F</div>
+        <div class="group-team"><span class="team-flag">🇳🇱</span><span class="team-name">Holandija</span></div>
+        <div class="group-team"><span class="team-flag">🇯🇵</span><span class="team-name">Japan</span></div>
+        <div class="group-team"><span class="team-flag">🇸🇪</span><span class="team-name">Švedska</span></div>
+        <div class="group-team"><span class="team-flag">🇹🇳</span><span class="team-name">Tunis</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa G</div>
+        <div class="group-team"><span class="team-flag">🇧🇪</span><span class="team-name">Belgija</span></div>
+        <div class="group-team"><span class="team-flag">🇪🇬</span><span class="team-name">Egipat</span></div>
+        <div class="group-team"><span class="team-flag">🇮🇷</span><span class="team-name">Iran</span></div>
+        <div class="group-team"><span class="team-flag">🇳🇿</span><span class="team-name">N. Zeland</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa H</div>
+        <div class="group-team"><span class="team-flag">🇪🇸</span><span class="team-name">Španija</span></div>
+        <div class="group-team"><span class="team-flag">🇨🇻</span><span class="team-name">Kape Verde</span></div>
+        <div class="group-team"><span class="team-flag">🇸🇦</span><span class="team-name">S. Arabija</span></div>
+        <div class="group-team"><span class="team-flag">🇺🇾</span><span class="team-name">Urugvaj</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa I</div>
+        <div class="group-team"><span class="team-flag">🇫🇷</span><span class="team-name">Francuska</span></div>
+        <div class="group-team"><span class="team-flag">🇸🇳</span><span class="team-name">Senegal</span></div>
+        <div class="group-team"><span class="team-flag">🇮🇶</span><span class="team-name">Irak</span></div>
+        <div class="group-team"><span class="team-flag">🇳🇴</span><span class="team-name">Norveška</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa J</div>
+        <div class="group-team"><span class="team-flag">🇦🇷</span><span class="team-name">Argentina</span></div>
+        <div class="group-team"><span class="team-flag">🇩🇿</span><span class="team-name">Alžir</span></div>
+        <div class="group-team"><span class="team-flag">🇦🇹</span><span class="team-name">Austrija</span></div>
+        <div class="group-team"><span class="team-flag">🇯🇴</span><span class="team-name">Jordan</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa K</div>
+        <div class="group-team"><span class="team-flag">🇵🇹</span><span class="team-name">Portugal</span></div>
+        <div class="group-team"><span class="team-flag">🇨🇩</span><span class="team-name">DR Kongo</span></div>
+        <div class="group-team"><span class="team-flag">🇺🇿</span><span class="team-name">Uzbekistan</span></div>
+        <div class="group-team"><span class="team-flag">🇨🇴</span><span class="team-name">Kolumbija</span></div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-header">Grupa L</div>
+        <div class="group-team"><span class="team-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="team-name">Engleska</span></div>
+        <div class="group-team"><span class="team-flag">🇭🇷</span><span class="team-name">Hrvatska</span></div>
+        <div class="group-team"><span class="team-flag">🇬🇭</span><span class="team-name">Gana</span></div>
+        <div class="group-team"><span class="team-flag">🇵🇦</span><span class="team-name">Panama</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NOKAUT -->
+  <div id="nokaut" class="tab-pane">
+    <div class="section-title">Nokaut Faza</div>
+
+    <div class="knockout-section">
+      <div class="round-label">🔵 Runda 32 — Jun</div>
+      <div class="matches-grid">
+        <div class="match-card"><div class="match-date">28. jun · Los Angeles</div><div class="match-teams">A2 vs B2</div><div class="match-num">Meč #1</div></div>
+        <div class="match-card"><div class="match-date">29. jun · Boston</div><div class="match-teams">E1 vs A-B-C-D-F3</div><div class="match-num">Meč #2</div></div>
+        <div class="match-card"><div class="match-date">29. jun · Monterrey</div><div class="match-teams">F1 vs C2</div><div class="match-num">Meč #3</div></div>
+        <div class="match-card"><div class="match-date">29. jun · Houston</div><div class="match-teams">C1 vs F2</div><div class="match-num">Meč #4</div></div>
+        <div class="match-card"><div class="match-date">30. jun · N. Jersey</div><div class="match-teams">I1 vs C-D-F-G-H3</div><div class="match-num">Meč #5</div></div>
+        <div class="match-card"><div class="match-date">30. jun · Dallas</div><div class="match-teams">E2 vs I2</div><div class="match-num">Meč #6</div></div>
+        <div class="match-card"><div class="match-date">30. jun · Mexico City</div><div class="match-teams">A1 vs C-E-F-H-I3</div><div class="match-num">Meč #7</div></div>
+        <div class="match-card"><div class="match-date">1. jul · Atlanta</div><div class="match-teams">L1 vs E-H-I-J-K3</div><div class="match-num">Meč #8</div></div>
+        <div class="match-card"><div class="match-date">1. jul · Santa Clara</div><div class="match-teams">D1 vs B-E-F-I-J3</div><div class="match-num">Meč #9</div></div>
+        <div class="match-card"><div class="match-date">1. jul · Seattle</div><div class="match-teams">G1 vs A-E-H-I-J3</div><div class="match-num">Meč #10</div></div>
+        <div class="match-card"><div class="match-date">2. jul · Toronto</div><div class="match-teams">K2 vs L2</div><div class="match-num">Meč #11</div></div>
+        <div class="match-card"><div class="match-date">2. jul · Los Angeles</div><div class="match-teams">H1 vs J2</div><div class="match-num">Meč #12</div></div>
+        <div class="match-card"><div class="match-date">2. jul · Vancouver</div><div class="match-teams">B1 vs E-F-G-I-J3</div><div class="match-num">Meč #13</div></div>
+        <div class="match-card"><div class="match-date">3. jul · Miami</div><div class="match-teams">J1 vs H2</div><div class="match-num">Meč #14</div></div>
+        <div class="match-card"><div class="match-date">3. jul · Kansas City</div><div class="match-teams">K1 vs D-E-I-J-L3</div><div class="match-num">Meč #15</div></div>
+        <div class="match-card"><div class="match-date">3. jul · Dallas</div><div class="match-teams">D2 vs G2</div><div class="match-num">Meč #16</div></div>
+      </div>
+    </div>
+
+    <div class="knockout-section" style="margin-top:24px;">
+      <div class="round-label">🟡 Osmina Finala — Jul</div>
+      <div class="matches-grid">
+        <div class="match-card"><div class="match-date">4. jul · Philadelphia</div><div class="match-teams">W2 vs W5</div></div>
+        <div class="match-card"><div class="match-date">4. jul · Houston</div><div class="match-teams">W1 vs W3</div></div>
+        <div class="match-card"><div class="match-date">5. jul · New Jersey</div><div class="match-teams">W4 vs W6</div></div>
+        <div class="match-card"><div class="match-date">5. jul · Mexico City</div><div class="match-teams">W7 vs W8</div></div>
+        <div class="match-card"><div class="match-date">6. jul · Dallas</div><div class="match-teams">W11 vs W12</div></div>
+        <div class="match-card"><div class="match-date">6. jul · Seattle</div><div class="match-teams">W9 vs W10</div></div>
+        <div class="match-card"><div class="match-date">7. jul · Atlanta</div><div class="match-teams">W14 vs W16</div></div>
+        <div class="match-card"><div class="match-date">7. jul · Vancouver</div><div class="match-teams">W13 vs W15</div></div>
+      </div>
+    </div>
+
+    <div class="knockout-section" style="margin-top:24px;">
+      <div class="round-label">🔴 Četvrtfinale — Jul</div>
+      <div class="matches-grid">
+        <div class="match-card" style="border-color:rgba(192,57,43,0.5)"><div class="match-date">9. jul · Boston</div><div class="match-teams">W1 vs W2</div></div>
+        <div class="match-card" style="border-color:rgba(192,57,43,0.5)"><div class="match-date">10. jul · Los Angeles</div><div class="match-teams">W5 vs W6</div></div>
+        <div class="match-card" style="border-color:rgba(192,57,43,0.5)"><div class="match-date">11. jul · Miami</div><div class="match-teams">W3 vs W4</div></div>
+        <div class="match-card" style="border-color:rgba(192,57,43,0.5)"><div class="match-date">11. jul · Kansas City</div><div class="match-teams">W7 vs W8</div></div>
+      </div>
+    </div>
+
+    <div class="knockout-section" style="margin-top:24px;">
+      <div class="round-label">🏅 Polufinale — Jul</div>
+      <div class="matches-grid">
+        <div class="match-card" style="border-color:rgba(232,184,75,0.5)"><div class="match-date">14. jul · Dallas</div><div class="match-teams">W1 vs W2</div></div>
+        <div class="match-card" style="border-color:rgba(232,184,75,0.5)"><div class="match-date">15. jul · Atlanta</div><div class="match-teams">W3 vs W4</div></div>
+      </div>
+    </div>
+
+    <div class="match-card" style="background:rgba(192,57,43,0.12);border-color:rgba(192,57,43,0.5);max-width:400px;margin:14px auto;">
+      <div class="match-date">18. jul · Miami</div>
+      <div class="match-teams" style="font-size:17px;">🥉 Meč za 3. mjesto</div>
+    </div>
+
+    <div class="final-card">
+      <div class="final-label">🏆 Finale Svjetskog Prvnstva</div>
+      <div class="final-date">Nedjelja, 19. Jul 2026.</div>
+      <div class="final-venue">🏟️ MetLife Stadium, New Jersey, SAD</div>
+    </div>
+  </div>
+
+  <!-- GRADOVI -->
+  <div id="gradovi" class="tab-pane">
+    <div class="section-title">Domaćini — Gradovi i Stadioni</div>
+    <div class="venues-grid">
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">New York / N. Jersey</div>
+        <div class="venue-country">SAD · MetLife Stadium</div>
+        <div class="venue-games">🏆 Domaćin Finala</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Los Angeles</div>
+        <div class="venue-country">SAD · SoFi Stadium</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Dallas</div>
+        <div class="venue-country">SAD · AT&T Stadium</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Miami</div>
+        <div class="venue-country">SAD · Hard Rock</div>
+        <div class="venue-games">🥉 Meč za 3. mjesto</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Houston</div>
+        <div class="venue-country">SAD · NRG Stadium</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Boston</div>
+        <div class="venue-country">SAD · Gillette Stadium</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Seattle</div>
+        <div class="venue-country">SAD · Lumen Field</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Philadelphia</div>
+        <div class="venue-country">SAD · Lincoln Fin. Field</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Kansas City</div>
+        <div class="venue-country">SAD · Arrowhead</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Santa Clara</div>
+        <div class="venue-country">SAD · Levi's Stadium</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇨🇦</div>
+        <div class="venue-city">Toronto</div>
+        <div class="venue-country">Kanada · BMO Field</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇨🇦</div>
+        <div class="venue-city">Vancouver</div>
+        <div class="venue-country">Kanada · BC Place</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇲🇽</div>
+        <div class="venue-city">Mexico City</div>
+        <div class="venue-country">Meksiko · Estadio Azteca</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇲🇽</div>
+        <div class="venue-city">Monterrey</div>
+        <div class="venue-country">Meksiko · Estadio BBVA</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+      <div class="venue-card">
+        <div class="venue-flag">🇺🇸</div>
+        <div class="venue-city">Atlanta</div>
+        <div class="venue-country">SAD · Mercedes-Benz</div>
+        <div class="venue-games">⚽ Više utakmica</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATISTIKE -->
+  <div id="statistike" class="tab-pane">
+    <div class="section-title">Ključne Statistike & Podaci</div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number">48</div>
+        <div class="stat-label">Nacionalnih timova</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Grupnih faza</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">104</div>
+        <div class="stat-label">Ukupno utakmica</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">16</div>
+        <div class="stat-label">Gradova domaćina</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Države domaćini</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">39</div>
+        <div class="stat-label">Dana turnira</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:10px;">Format Takmičenja</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:4px;">
+
+      <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);border-radius:10px;padding:18px;">
+        <div style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">📋 Grupna Faza</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.8;">
+          • 12 grupa po 4 tima<br>
+          • Svaki tim igra 3 utakmice<br>
+          • Top 2 iz svake grupe = 24 tima<br>
+          • 8 od 12 trećeplasiranih = 8 tima<br>
+          • Ukupno <strong style="color:var(--gold)">32 tima</strong> u nokaut fazi
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);border-radius:10px;padding:18px;">
+        <div style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">⚔️ Nokaut Faza</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.8;">
+          • Runda 32 (16. jun – 3. jul)<br>
+          • Osmina finala (4–7. jul)<br>
+          • Četvrtfinale (9–11. jul)<br>
+          • Polufinale (14–15. jul)<br>
+          • Meč za 3. mjesto (18. jul)<br>
+          • <strong style="color:var(--gold)">Finale (19. jul)</strong>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.13);border-radius:10px;padding:18px;">
+        <div style="color:var(--gold);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">🌍 Kontinentalna Distribucija</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.8);line-height:2;">
+          <div style="display:flex;justify-content:space-between;"><span>🌍 Afrika</span><span style="color:var(--gold);font-weight:700">9 mjesta</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🌏 Azija/Okeanija</span><span style="color:var(--gold);font-weight:700">8 mjesta</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🌍 Europa (UEFA)</span><span style="color:var(--gold);font-weight:700">16 mjesta</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🌎 CONCACAF</span><span style="color:var(--gold);font-weight:700">6 mjesta</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🌎 J. Amerika</span><span style="color:var(--gold);font-weight:700">6 mjesta</span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🌏 Međukont.</span><span style="color:var(--gold);font-weight:700">3 mjesta</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:24px;background:linear-gradient(135deg,rgba(232,184,75,0.12),rgba(5,88,145,0.3));border:1px solid rgba(232,184,75,0.4);border-radius:12px;padding:20px 24px;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">ℹ️ Napomena – Runda 32</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.7;">
+        Parovi u rundi 32 za trećeplasirane timove zavise od toga iz kojih grupa su se tim kvalifikovali. Svrstavanje u parove se vrši prema finalnoj tabeli grupne faze i unaprijed definisanoj matrici od strane FIFA-e.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .content -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">Izvor: FIFA · Grafika: Graphic News · © 2026 Vijesti</div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div style="font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:1px;">Infografik</div>
+    <div class="vijesti-logo">
+      <div class="vijesti-logo-box">Vijesti</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
